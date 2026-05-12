@@ -1,59 +1,144 @@
 package com.example.lab2
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-
-        setupBusinessCard()
+        setContent {
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFE8F5E8)) {
+                    BusinessCardScreen()
+                }
+            }
+        }
     }
+}
 
-    private fun setupBusinessCard() {
-        val nameTextView = findViewById<TextView>(R.id.nameTextView)
-        val titleTextView = findViewById<TextView>(R.id.titleTextView)
-        val phoneButton = findViewById<Button>(R.id.phoneButton)
-        val shareButton = findViewById<Button>(R.id.shareButton)
-        val emailButton = findViewById<Button>(R.id.emailButton)
-        val profileImage = findViewById<ImageView>(R.id.profileImage)
+@Composable
+private fun BusinessCardScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        ProfileSection(
+            name = "Bach Le Sy",
+            title = "Android Developer"
+        )
+        Spacer(modifier = Modifier.height(48.dp))
+        ContactSection(
+            phone = "+84 123456789",
+            handle = "@bachlesy",
+            email = "bachls.24it@vku.udn.vn"
+        )
+    }
+}
 
-        // Set up business card information - Bach Le Sy's information
-        nameTextView.text = "Bach Le Sy"
-        titleTextView.text = "Android Developer"
-
-        // Phone button click listener
-        phoneButton.setOnClickListener {
-            val phoneNumber = "+84 123456789"
-            val intent = Intent(Intent.ACTION_DIAL).apply {
-                data = Uri.parse("tel:${phoneNumber.replace("[^0-9+]".toRegex(), "")}")
-            }
-            startActivity(intent)
+@Composable
+private fun ProfileSection(name: String, title: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            modifier = Modifier
+                .size(120.dp)
+                .background(color = Color(0xFFDFF2DF), shape = CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.my_profile),
+                contentDescription = "Profile photo",
+                modifier = Modifier
+                    .size(100.dp)
+                    .clip(CircleShape)
+                    .border(width = 2.dp, color = Color(0xFFB7DDB7), shape = CircleShape)
+            )
         }
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(
+            text = name,
+            fontSize = 36.sp,
+            color = Color(0xFF2E4A2E),
+            fontWeight = FontWeight.Light
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = title,
+            fontSize = 16.sp,
+            color = Color(0xFF4CAF50),
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
 
-        // Share button click listener
-        shareButton.setOnClickListener {
-            val shareIntent = Intent().apply {
-                action = Intent.ACTION_SEND
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, "@bachlezy")
-            }
-            startActivity(Intent.createChooser(shareIntent, "Share via"))
-        }
+@Composable
+private fun ContactSection(phone: String, handle: String, email: String) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        ContactRow(icon = Icons.Filled.Phone, content = phone)
+        Spacer(modifier = Modifier.height(8.dp))
+        ContactRow(icon = Icons.Filled.Person, content = handle)
+        Spacer(modifier = Modifier.height(8.dp))
+        ContactRow(icon = Icons.Filled.Email, content = email)
+    }
+}
 
-        // Email button click listener
-        emailButton.setOnClickListener {
-            val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:bachls.24it@vku.udn.vn")
-            }
-            startActivity(emailIntent)
-        }
+@Composable
+private fun ContactRow(icon: androidx.compose.ui.graphics.vector.ImageVector, content: String) {
+    Row(
+        modifier = Modifier
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .background(Color.Transparent),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = Color(0xFF4CAF50)
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(
+            text = content,
+            fontSize = 16.sp,
+            color = Color(0xFF4CAF50)
+        )
     }
 }
